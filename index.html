@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
   <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
@@ -623,7 +623,7 @@ Maya</textarea>
         `${pr.nozzle} mm nozzle`,
         `${pr.layerHeight} mm layer`,
         `${stats.swaps} swaps`
-      ].map(t => `<span class="hud-pill">${t}</span>`).join('');
+      ].map(t => `<span class="hud-item">${t}</span>`).join('');
 
       show(o, colors);
     }
