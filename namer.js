@@ -61,7 +61,7 @@ export const defaults = {
   place: 'end',       // 'end' (closed cap) or 'along' (pass-through slide)
   side: 'first',      // 'first' or 'last' letter at closed end
   preset: 'recommended', // 'recommended' (0.4mm) or 'best' (0.2mm)
-  plate: 'Smooth PEI Plate / High Temp Plate', // Smooth PEI gives soft-tone finish on both sides
+  plate: 'High Temp Plate', // Bambu Studio internal enum for "Smooth PEI Plate / High Temp Plate"
   ironing: true,      // Top surface ironing for smooth, non-scraped look
   lowWaste: true      // 0.65 flush multiplier + smart flush-into-infill
 };
@@ -469,11 +469,12 @@ export function make3mf(names, settings, colors, opts) {
   }
 
   const safeFlushInfill = o.lowWaste && hasTower && hexLuminance(colors[0]) < 0.72;
+  const bedType = o.plate === 'Smooth PEI Plate / High Temp Plate' ? 'High Temp Plate' : o.plate;
   const cfg = {
     ...settings,
     printer_model: 'Bambu Lab A1',
     nozzle_diameter: [preset.nozzle],
-    curr_bed_type: o.plate,
+    curr_bed_type: bedType,
     layer_height: String(preset.layerHeight),
     initial_layer_print_height: String(preset.initialLayer),
     wall_generator: 'arachne',

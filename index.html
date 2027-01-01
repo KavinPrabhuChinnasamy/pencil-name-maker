@@ -198,10 +198,10 @@ Maya</textarea>
           <legend class="sr-only">Build Plate</legend>
           <div class="section-head"><span>Build Plate</span></div>
           <div class="seg">
-            <label><input type="radio" name="plate" value="Smooth PEI Plate / High Temp Plate" checked />Smooth PEI (Soft)</label>
+            <label><input type="radio" name="plate" value="High Temp Plate" checked />Smooth PEI (Soft)</label>
             <label><input type="radio" name="plate" value="Textured PEI Plate" />Textured PEI (Stock)</label>
           </div>
-          <p class="hint">Smooth PEI + Top Ironing gives a matching velvety finish on both front and back faces.</p>
+          <p class="hint">Smooth PEI (High Temp Plate) + Top Ironing gives a matching velvety finish on both front and back faces.</p>
         </fieldset>
 
         <fieldset class="control-section">
@@ -380,6 +380,7 @@ Maya</textarea>
 
     function restore(s) {
       if (!s) return;
+      if (s.plate === 'Smooth PEI Plate / High Temp Plate') s.plate = 'High Temp Plate';
       for (const i of IDS) if (typeof s[i] === 'string') $(i).value = s[i];
       for (const i of CHECKS) if (typeof s[i] === 'boolean') $(i).checked = s[i];
       for (const r of RADIOS) if (typeof s[r] === 'string' && form.elements[r]) form.elements[r].value = s[r];
