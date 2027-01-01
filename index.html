@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" id="themeMeta" content="#faf9f6" />
+  <meta name="theme-color" id="themeMeta" content="#ffffff" />
   <title>Pencil Name Maker — Bambu Lab A1 Studio</title>
   <meta name="description" content="Standalone 3D pencil name topper and charm studio tuned for Bambu Lab A1 & AMS lite with 0.4 mm and 0.2 mm presets, Top Surface Ironing, low-waste flushing, and native 3MF/STL export." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181a20'/%3E%3Cpath d='M8 22l12-12 4 4-12 12-5 1 1-5z' stroke='%2327be69' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -61,10 +61,12 @@
 
   <!-- Right: Studio Inspector & Sticky Export Dock -->
   <form id="form" class="panel" autocomplete="off">
-    <div class="panel-tabs" role="tablist" aria-label="Control sections">
-      <button type="button" class="tab-btn" role="tab" id="tabBtnDesign" aria-selected="true" aria-controls="paneDesign" data-pane="paneDesign">Design</button>
-      <button type="button" class="tab-btn" role="tab" id="tabBtnPrint" aria-selected="false" aria-controls="panePrint" data-pane="panePrint">A1 Print</button>
-      <button type="button" class="tab-btn" role="tab" id="tabBtnFit" aria-selected="false" aria-controls="paneFit" data-pane="paneFit">Pencil Fit</button>
+    <div class="panel-tabs-wrap">
+      <div class="panel-tabs" role="tablist" aria-label="Control sections">
+        <button type="button" class="tab-btn" role="tab" id="tabBtnDesign" aria-selected="true" aria-controls="paneDesign" data-pane="paneDesign">Design</button>
+        <button type="button" class="tab-btn" role="tab" id="tabBtnPrint" aria-selected="false" aria-controls="panePrint" data-pane="panePrint">A1 Print</button>
+        <button type="button" class="tab-btn" role="tab" id="tabBtnFit" aria-selected="false" aria-controls="paneFit" data-pane="paneFit">Pencil Fit</button>
+      </div>
     </div>
 
     <div class="panel-scroll">
@@ -72,7 +74,7 @@
 
       <!-- TAB 1: DESIGN -->
       <div id="paneDesign" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnDesign">
-        <fieldset>
+        <fieldset class="control-section">
           <label class="field-label" for="names">
             <span>Names</span>
             <span class="field-meta">One per line to batch</span>
@@ -81,41 +83,36 @@
 Maya</textarea>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Font</legend>
           <div class="fonts" id="fonts"></div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="control-section">
           <legend>
             <span>Colours</span>
-            <span class="field-meta">PLA Matte for soft finish</span>
+            <span class="field-meta">Bambu PLA Matte presets</span>
           </legend>
           <div class="seg">
             <label><input type="radio" name="colors" value="one" />Single</label>
             <label><input type="radio" name="colors" value="face" checked /><span id="c2t">Coloured letters</span></label>
             <label id="altBox"><input type="radio" name="colors" value="alternate" />Alternate</label>
           </div>
-          <div class="swatch-block">
-            <div class="color-pick-row">
-              <label class="col-chip" for="colA">
-                <input type="color" id="colA" name="colA" value="#242120" aria-label="Main body colour" />
-                <span>Main</span>
-              </label>
-              <label class="col-chip" id="colBl" for="colB">
-                <input type="color" id="colB" name="colB" value="#f5f3ee" aria-label="Letter face colour" />
-                <span>Letters</span>
-              </label>
-            </div>
-            <div class="palette-row">
-              <span class="palette-label">PLA Matte presets</span>
-              <div class="swatches" id="swatchBar" role="group" aria-label="Quick Bambu PLA Matte colour pairs"></div>
-            </div>
+          <div class="color-pick-row">
+            <label class="col-chip" for="colA">
+              <input type="color" id="colA" name="colA" value="#242120" aria-label="Main body colour" />
+              <span>Main</span>
+            </label>
+            <label class="col-chip" id="colBl" for="colB">
+              <input type="color" id="colB" name="colB" value="#f5f3ee" aria-label="Letter face colour" />
+              <span>Letters</span>
+            </label>
           </div>
+          <div class="swatches" id="swatchBar" role="group" aria-label="Quick Bambu PLA Matte colour pairs"></div>
           <p class="hint" id="chint"></p>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Dimensions</legend>
           <div class="slider-group">
             <label class="row" for="height">
@@ -136,7 +133,7 @@ Maya</textarea>
           </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Placement</legend>
           <div class="seg">
             <label><input type="radio" name="place" value="end" checked />Pencil cap</label>
@@ -149,7 +146,7 @@ Maya</textarea>
           <p class="hint" id="phint"></p>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Readable from</legend>
           <div class="seg">
             <label><input type="radio" name="sides" value="both" checked />Both sides</label>
@@ -157,7 +154,7 @@ Maya</textarea>
           </div>
         </fieldset>
 
-        <fieldset id="styleBox">
+        <fieldset class="control-section" id="styleBox">
           <legend>Single-side style</legend>
           <div class="seg">
             <label><input type="radio" name="style" value="letters" checked />Letters only</label>
@@ -168,7 +165,7 @@ Maya</textarea>
 
       <!-- TAB 2: BAMBU LAB A1 PRINT SETTINGS -->
       <div id="panePrint" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnPrint" hidden>
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Nozzle &amp; Precision Preset</legend>
           <div class="preset-grid">
             <label class="preset-card">
@@ -190,7 +187,7 @@ Maya</textarea>
           <button type="button" id="apply02Btn" class="btn-sec" hidden>Switch to Best Precision (0.2 mm)</button>
         </div>
 
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Build Plate</legend>
           <div class="seg">
             <label><input type="radio" name="plate" value="Smooth PEI Plate / High Temp Plate" checked />Smooth PEI (Soft)</label>
@@ -199,7 +196,7 @@ Maya</textarea>
           <p class="hint">Smooth PEI + Top Ironing gives a matching velvety finish on both front and back faces.</p>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Finish &amp; Waste Controls</legend>
           <div class="switch-list">
             <label class="toggle-row" for="ironing">
@@ -232,7 +229,7 @@ Maya</textarea>
 
       <!-- TAB 3: PENCIL FIT -->
       <div id="paneFit" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnFit" hidden>
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Pencil Profile</legend>
           <div class="seg">
             <label><input type="radio" name="shape" value="hex" checked />Six-sided (Hex)</label>
@@ -240,14 +237,14 @@ Maya</textarea>
           </div>
         </fieldset>
 
-        <fieldset>
+        <fieldset class="control-section">
           <legend>Bore Measurements</legend>
           <div class="two">
-            <div>
+            <div class="field-stack">
               <label class="hint" for="size" id="sizeL">Flat-to-flat (mm)</label>
               <input type="number" id="size" name="size" min="5" max="16" step="0.1" value="7" inputmode="decimal" />
             </div>
-            <div>
+            <div class="field-stack">
               <label class="hint" for="gap">Extra clearance (mm)</label>
               <input type="number" id="gap" name="gap" min="0" max="1.5" step="0.1" value="0.4" inputmode="decimal" />
             </div>
@@ -261,7 +258,10 @@ Maya</textarea>
 
     <!-- Always-Visible Sticky Export Dock -->
     <div class="export-dock">
-      <button type="submit" class="btn-main" id="save" disabled>Download Bambu .3mf</button>
+      <button type="submit" class="btn-main" id="save" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span>Download Bambu Studio .3mf</span>
+      </button>
       <div class="two">
         <button type="button" class="btn-sec" id="fit" disabled>Fit Test .3mf</button>
         <button type="button" class="btn-sec" id="stl" disabled>Merged .stl</button>
@@ -289,26 +289,34 @@ Maya</textarea>
       `<label style="font-family:'${k}',sans-serif"><input type="radio" name="font" value="${k}"${i ? '' : ' checked'}>${n}</label>`
     ).join('');
 
-    // Curated Bambu PLA Matte colour pairs [body, letters, label]
+    // Curated Bambu PLA Matte colour pairs [body, letters, shortName, fullLabel]
     const MATTE_PAIRS = [
-      ['#242120', '#F5F3EE', 'Charcoal & Ivory'],
-      ['#F5F3EE', '#242120', 'Ivory & Charcoal'],
-      ['#E69CA8', '#FAF8F5', 'Sakura Pink & Ivory'],
-      ['#7EAED9', '#FAF8F5', 'Ice Blue & Ivory'],
-      ['#9B8DC2', '#FAF8F5', 'Lilac & Ivory'],
-      ['#558B6E', '#F5F3EE', 'Sage & Ivory'],
-      ['#C96442', '#FAF8F5', 'Terracotta & Ivory'],
-      ['#E6C65C', '#242120', 'Lemon & Charcoal']
+      ['#242120', '#F5F3EE', 'Charcoal', 'Charcoal & Ivory'],
+      ['#F5F3EE', '#242120', 'Ivory', 'Ivory & Charcoal'],
+      ['#E69CA8', '#FAF8F5', 'Sakura', 'Sakura Pink & Ivory'],
+      ['#7EAED9', '#FAF8F5', 'Ice Blue', 'Ice Blue & Ivory'],
+      ['#9B8DC2', '#FAF8F5', 'Lilac', 'Lilac & Ivory'],
+      ['#558B6E', '#F5F3EE', 'Sage', 'Sage & Ivory'],
+      ['#C96442', '#FAF8F5', 'Clay', 'Terracotta & Ivory'],
+      ['#E6C65C', '#242120', 'Lemon', 'Lemon & Charcoal']
     ];
-    $('swatchBar').innerHTML = MATTE_PAIRS.map(([a, b, label], idx) =>
-      `<button type="button" class="swatch-btn" data-pair="${idx}" title="${label}" aria-label="Apply ${label}" style="background:linear-gradient(135deg, ${a} 52%, ${b} 52%)"></button>`
+    $('swatchBar').innerHTML = MATTE_PAIRS.map(([a, b, shortName, label], idx) =>
+      `<button type="button" class="swatch-btn" data-pair="${idx}" aria-pressed="false" title="${label}" aria-label="Apply ${label}"><span class="swatch-dot" style="background:linear-gradient(135deg, ${a} 52%, ${b} 52%)"></span><span>${shortName}</span></button>`
     ).join('');
+    function syncActiveSwatch() {
+      const ca = $('colA').value.toLowerCase(), cb = $('colB').value.toLowerCase();
+      document.querySelectorAll('.swatch-btn').forEach(btn => {
+        const [a, b] = MATTE_PAIRS[+btn.dataset.pair];
+        btn.setAttribute('aria-pressed', String(a.toLowerCase() === ca && b.toLowerCase() === cb));
+      });
+    }
     $('swatchBar').addEventListener('click', e => {
       const btn = e.target.closest('.swatch-btn');
       if (!btn) return;
       const [a, b] = MATTE_PAIRS[+btn.dataset.pair];
       $('colA').value = a;
       $('colB').value = b;
+      syncActiveSwatch();
       build().catch(fail);
     });
 
@@ -343,7 +351,7 @@ Maya</textarea>
       document.documentElement.classList.toggle('dark', dark);
       themeLabel.textContent = dark ? 'Light' : 'Dark';
       themeIcon.innerHTML = dark ? SUN_PATH : MOON_PATH;
-      themeMeta.setAttribute('content', dark ? '#181a20' : '#faf9f6');
+      themeMeta.setAttribute('content', dark ? '#151820' : '#ffffff');
       try { localStorage.setItem('pnm-theme', mode); } catch {}
       if (models.length) show(last.o, last.colors);
     }
@@ -526,6 +534,7 @@ Maya</textarea>
       $('heightO').value = `${o.height} mm`;
       $('spacingO').value = `${o.spacing > 0 ? '+' : ''}${o.spacing} mm`;
       $('bounceO').value = o.bounce ? `${o.bounce} mm` : 'Off';
+      syncActiveSwatch();
 
       const both = o.sides === 'both';
       $('styleBox').style.display = both ? 'none' : '';
