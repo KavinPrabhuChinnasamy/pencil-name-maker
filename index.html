@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
@@ -84,15 +84,17 @@ Maya</textarea>
         </fieldset>
 
         <fieldset class="control-section">
-          <legend>Font</legend>
+          <legend class="sr-only">Font</legend>
+          <div class="section-head"><span>Font</span></div>
           <div class="fonts" id="fonts"></div>
         </fieldset>
 
         <fieldset class="control-section">
-          <legend>
+          <legend class="sr-only">Colours</legend>
+          <div class="section-head">
             <span>Colours</span>
             <span class="field-meta">Bambu PLA Matte presets</span>
-          </legend>
+          </div>
           <div class="seg">
             <label><input type="radio" name="colors" value="one" />Single</label>
             <label><input type="radio" name="colors" value="face" checked /><span id="c2t">Coloured letters</span></label>
@@ -113,7 +115,8 @@ Maya</textarea>
         </fieldset>
 
         <fieldset class="control-section">
-          <legend>Dimensions</legend>
+          <legend class="sr-only">Dimensions</legend>
+          <div class="section-head"><span>Dimensions</span></div>
           <div class="slider-group">
             <label class="row" for="height">
               <span>Letter height</span>
@@ -134,7 +137,8 @@ Maya</textarea>
         </fieldset>
 
         <fieldset class="control-section">
-          <legend>Placement</legend>
+          <legend class="sr-only">Placement</legend>
+          <div class="section-head"><span>Placement</span></div>
           <div class="seg">
             <label><input type="radio" name="place" value="end" checked />Pencil cap</label>
             <label><input type="radio" name="place" value="along" />Slide-through</label>
@@ -147,7 +151,8 @@ Maya</textarea>
         </fieldset>
 
         <fieldset class="control-section">
-          <legend>Readable from</legend>
+          <legend class="sr-only">Readable from</legend>
+          <div class="section-head"><span>Readable from</span></div>
           <div class="seg">
             <label><input type="radio" name="sides" value="both" checked />Both sides</label>
             <label><input type="radio" name="sides" value="one" />One side (flat back)</label>
@@ -155,7 +160,8 @@ Maya</textarea>
         </fieldset>
 
         <fieldset class="control-section" id="styleBox">
-          <legend>Single-side style</legend>
+          <legend class="sr-only">Single-side style</legend>
+          <div class="section-head"><span>Single-side style</span></div>
           <div class="seg">
             <label><input type="radio" name="style" value="letters" checked />Letters only</label>
             <label><input type="radio" name="style" value="tag" />Letters on a tag</label>
@@ -166,7 +172,8 @@ Maya</textarea>
       <!-- TAB 2: BAMBU LAB A1 PRINT SETTINGS -->
       <div id="panePrint" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnPrint" hidden>
         <fieldset class="control-section">
-          <legend>Nozzle &amp; Precision Preset</legend>
+          <legend class="sr-only">Nozzle &amp; Precision Preset</legend>
+          <div class="section-head"><span>Nozzle &amp; Precision Preset</span></div>
           <div class="preset-grid">
             <label class="preset-card">
               <input type="radio" name="preset" value="recommended" checked />
@@ -188,7 +195,8 @@ Maya</textarea>
         </div>
 
         <fieldset class="control-section">
-          <legend>Build Plate</legend>
+          <legend class="sr-only">Build Plate</legend>
+          <div class="section-head"><span>Build Plate</span></div>
           <div class="seg">
             <label><input type="radio" name="plate" value="Smooth PEI Plate / High Temp Plate" checked />Smooth PEI (Soft)</label>
             <label><input type="radio" name="plate" value="Textured PEI Plate" />Textured PEI (Stock)</label>
@@ -197,7 +205,8 @@ Maya</textarea>
         </fieldset>
 
         <fieldset class="control-section">
-          <legend>Finish &amp; Waste Controls</legend>
+          <legend class="sr-only">Finish &amp; Waste Controls</legend>
+          <div class="section-head"><span>Finish &amp; Waste Controls</span></div>
           <div class="switch-list">
             <label class="toggle-row" for="ironing">
               <span class="toggle-copy">
@@ -230,7 +239,8 @@ Maya</textarea>
       <!-- TAB 3: PENCIL FIT -->
       <div id="paneFit" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnFit" hidden>
         <fieldset class="control-section">
-          <legend>Pencil Profile</legend>
+          <legend class="sr-only">Pencil Profile</legend>
+          <div class="section-head"><span>Pencil Profile</span></div>
           <div class="seg">
             <label><input type="radio" name="shape" value="hex" checked />Six-sided (Hex)</label>
             <label><input type="radio" name="shape" value="round" />Round</label>
@@ -238,7 +248,8 @@ Maya</textarea>
         </fieldset>
 
         <fieldset class="control-section">
-          <legend>Bore Measurements</legend>
+          <legend class="sr-only">Bore Measurements</legend>
+          <div class="section-head"><span>Bore Measurements</span></div>
           <div class="two">
             <div class="field-stack">
               <label class="hint" for="size" id="sizeL">Flat-to-flat (mm)</label>
