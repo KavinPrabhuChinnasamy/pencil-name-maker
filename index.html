@@ -1,180 +1,273 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Pencil Name Maker — Bambu Lab A1 Edition</title>
-  <meta name="description" content="Standalone 3D pencil name topper & charm generator tuned for the Bambu Lab A1: 0.4mm Recommended & 0.2mm Best Precision presets, Top Surface Ironing, AMS lite waste reduction, and native browser 3MF/STL export." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" id="themeMeta" content="#faf9f6" />
+  <title>Pencil Name Maker — Bambu Lab A1 Studio</title>
+  <meta name="description" content="Standalone 3D pencil name topper and charm studio tuned for Bambu Lab A1 & AMS lite with 0.4 mm and 0.2 mm presets, Top Surface Ironing, low-waste flushing, and native 3MF/STL export." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181a20'/%3E%3Cpath d='M8 22l12-12 4 4-12 12-5 1 1-5z' stroke='%2327be69' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
-  <!-- Left: Interactive 3D Stage -->
-  <section id="view" aria-label="3D preview">
+  <a href="#form" class="skip-link">Skip to controls</a>
+
+  <!-- Left: Interactive 3D Studio Stage -->
+  <section id="view" aria-label="Interactive 3D pencil charm preview">
     <div id="top">
-      <div>
-        <h1 class="brand-title">Pencil Name Maker</h1>
-        <p class="brand-sub">Bambu Lab A1 • 0.4 mm &amp; 0.2 mm Tuned</p>
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Pencil Name Maker</h1>
+          <p class="brand-sub" translate="no">Bambu Lab A1 Studio</p>
+        </div>
       </div>
-      <div id="btns">
-        <button type="button" id="pens" class="stage-btn" aria-pressed="true">Hide pencils</button>
-        <button type="button" id="over" class="stage-btn" aria-pressed="false">Turn over</button>
-        <button type="button" id="see" class="stage-btn" aria-pressed="false" disabled>Fit test</button>
-        <button type="button" id="themeBtn" class="stage-btn" title="Switch Light / Dark UI">Light UI</button>
+
+      <div id="btns" role="toolbar" aria-label="Viewport controls">
+        <button type="button" id="pens" class="stage-btn" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          <span>Pencils</span>
+        </button>
+        <button type="button" id="over" class="stage-btn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Flip</span>
+        </button>
+        <button type="button" id="see" class="stage-btn" aria-pressed="false" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Fit Test</span>
+        </button>
+        <button type="button" id="themeBtn" class="stage-btn" aria-label="Switch color theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="themeLabel">Dark</span>
+        </button>
       </div>
     </div>
+
     <div id="hudBottom">
-      <p id="info" class="hud-pill" role="status">Loading 3D engine…</p>
-      <p id="hudStats" class="hud-pill"></p>
+      <p id="info" class="hud-pill" role="status" aria-live="polite">Loading 3D engine…</p>
+      <div class="hud-group" id="hudChips" aria-label="Active print settings"></div>
     </div>
   </section>
 
-  <!-- Right: Clean Apple-Style Controls -->
-  <form id="form" autocomplete="off">
-    <!-- 1. Names -->
-    <fieldset>
-      <label class="lab" for="names">Names (one per line — batching cuts AMS waste)</label>
-      <textarea id="names" rows="3" maxlength="600" spellcheck="false">Lia
+  <!-- Right: Studio Inspector & Sticky Export Dock -->
+  <form id="form" class="panel" autocomplete="off">
+    <div class="panel-tabs" role="tablist" aria-label="Control sections">
+      <button type="button" class="tab-btn" role="tab" id="tabBtnDesign" aria-selected="true" aria-controls="paneDesign" data-pane="paneDesign">Design</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnPrint" aria-selected="false" aria-controls="panePrint" data-pane="panePrint">A1 Print</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtnFit" aria-selected="false" aria-controls="paneFit" data-pane="paneFit">Pencil Fit</button>
+    </div>
+
+    <div class="panel-scroll">
+      <div id="warn" role="alert" aria-live="polite"></div>
+
+      <!-- TAB 1: DESIGN -->
+      <div id="paneDesign" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnDesign">
+        <fieldset>
+          <label class="field-label" for="names">
+            <span>Names</span>
+            <span class="field-meta">One per line to batch</span>
+          </label>
+          <textarea id="names" name="names" rows="3" maxlength="600" spellcheck="false" placeholder="Lia&#10;Maya…">Lia
 Maya</textarea>
-    </fieldset>
+        </fieldset>
 
-    <div id="warn" role="alert"></div>
+        <fieldset>
+          <legend>Font</legend>
+          <div class="fonts" id="fonts"></div>
+        </fieldset>
 
-    <!-- 2. Font -->
-    <fieldset>
-      <legend>Font</legend>
-      <div class="fonts" id="fonts"></div>
-    </fieldset>
+        <fieldset>
+          <legend>
+            <span>Colours</span>
+            <span class="field-meta">PLA Matte for soft finish</span>
+          </legend>
+          <div class="seg">
+            <label><input type="radio" name="colors" value="one" />Single</label>
+            <label><input type="radio" name="colors" value="face" checked /><span id="c2t">Coloured letters</span></label>
+            <label id="altBox"><input type="radio" name="colors" value="alternate" />Alternate</label>
+          </div>
+          <div class="swatch-block">
+            <div class="color-pick-row">
+              <label class="col-chip" for="colA">
+                <input type="color" id="colA" name="colA" value="#242120" aria-label="Main body colour" />
+                <span>Main</span>
+              </label>
+              <label class="col-chip" id="colBl" for="colB">
+                <input type="color" id="colB" name="colB" value="#f5f3ee" aria-label="Letter face colour" />
+                <span>Letters</span>
+              </label>
+            </div>
+            <div class="palette-row">
+              <span class="palette-label">PLA Matte presets</span>
+              <div class="swatches" id="swatchBar" role="group" aria-label="Quick Bambu PLA Matte colour pairs"></div>
+            </div>
+          </div>
+          <p class="hint" id="chint"></p>
+        </fieldset>
 
-    <!-- 3. A1 Print Quality, Finish & Waste (NEW Tuned Section) -->
-    <div class="section-card">
-      <fieldset>
-        <legend>Bambu Lab A1 Quality Preset</legend>
-        <div class="seg">
-          <label><input type="radio" name="preset" value="recommended" checked />Recommended (0.4 mm)</label>
-          <label><input type="radio" name="preset" value="best" />Best Precision (0.2 mm)</label>
+        <fieldset>
+          <legend>Dimensions</legend>
+          <div class="slider-group">
+            <label class="row" for="height">
+              <span>Letter height</span>
+              <output id="heightO"></output>
+              <input type="range" id="height" name="height" min="14" max="36" step="1" value="20" />
+            </label>
+            <label class="row" for="spacing">
+              <span>Letter spacing</span>
+              <output id="spacingO"></output>
+              <input type="range" id="spacing" name="spacing" min="-1" max="4" step="0.5" value="0" />
+            </label>
+            <label class="row" for="bounce">
+              <span>Bounce letters</span>
+              <output id="bounceO"></output>
+              <input type="range" id="bounce" name="bounce" min="0" max="4" step="0.5" value="0" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Placement</legend>
+          <div class="seg">
+            <label><input type="radio" name="place" value="end" checked />Pencil cap</label>
+            <label><input type="radio" name="place" value="along" />Slide-through</label>
+          </div>
+          <div class="seg" id="sideBox" role="radiogroup" aria-label="Letter at closed end">
+            <label><input type="radio" name="side" value="first" checked />First letter at end</label>
+            <label><input type="radio" name="side" value="last" />Last letter at end</label>
+          </div>
+          <p class="hint" id="phint"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Readable from</legend>
+          <div class="seg">
+            <label><input type="radio" name="sides" value="both" checked />Both sides</label>
+            <label><input type="radio" name="sides" value="one" />One side (flat back)</label>
+          </div>
+        </fieldset>
+
+        <fieldset id="styleBox">
+          <legend>Single-side style</legend>
+          <div class="seg">
+            <label><input type="radio" name="style" value="letters" checked />Letters only</label>
+            <label><input type="radio" name="style" value="tag" />Letters on a tag</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- TAB 2: BAMBU LAB A1 PRINT SETTINGS -->
+      <div id="panePrint" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnPrint" hidden>
+        <fieldset>
+          <legend>Nozzle &amp; Precision Preset</legend>
+          <div class="preset-grid">
+            <label class="preset-card">
+              <input type="radio" name="preset" value="recommended" checked />
+              <span class="preset-title">Recommended</span>
+              <span class="preset-spec">0.4 mm / 0.16 mm</span>
+            </label>
+            <label class="preset-card">
+              <input type="radio" name="preset" value="best" />
+              <span class="preset-title">Best Precision</span>
+              <span class="preset-spec">0.2 mm / 0.08 mm</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="advisorBox" class="advisor-box" aria-live="polite">
+          <div id="advisorText"></div>
+          <div class="advisor-metrics" id="advisorStats"></div>
+          <button type="button" id="apply02Btn" class="btn-sec" hidden>Switch to Best Precision (0.2 mm)</button>
         </div>
-      </fieldset>
 
-      <fieldset>
-        <legend>Build Plate (Surface Texture)</legend>
-        <div class="seg">
-          <label><input type="radio" name="plate" value="Smooth PEI Plate / High Temp Plate" checked />Smooth PEI (Soft)</label>
-          <label><input type="radio" name="plate" value="Textured PEI Plate" />Textured PEI (Stock)</label>
-        </div>
-      </fieldset>
+        <fieldset>
+          <legend>Build Plate</legend>
+          <div class="seg">
+            <label><input type="radio" name="plate" value="Smooth PEI Plate / High Temp Plate" checked />Smooth PEI (Soft)</label>
+            <label><input type="radio" name="plate" value="Textured PEI Plate" />Textured PEI (Stock)</label>
+          </div>
+          <p class="hint">Smooth PEI + Top Ironing gives a matching velvety finish on both front and back faces.</p>
+        </fieldset>
 
-      <label class="toggle-row">
-        <span>Soft-Tone Top Ironing <span class="hint">(removes scraped ridges)</span></span>
-        <input type="checkbox" id="ironing" checked />
-      </label>
+        <fieldset>
+          <legend>Finish &amp; Waste Controls</legend>
+          <div class="switch-list">
+            <label class="toggle-row" for="ironing">
+              <span class="toggle-copy">
+                <span class="toggle-title">Soft-Tone Top Ironing</span>
+                <span class="toggle-sub">Flattens top ridges at 25–30 mm/s for a non-scraped feel</span>
+              </span>
+              <input type="checkbox" id="ironing" name="ironing" checked />
+            </label>
 
-      <label class="toggle-row">
-        <span>Low-Waste AMS Tuning <span class="hint">(0.65× flush + smart infill)</span></span>
-        <input type="checkbox" id="lowWaste" checked />
-      </label>
+            <label class="toggle-row" for="lowWaste">
+              <span class="toggle-copy">
+                <span class="toggle-title">Low-Waste AMS Tuning</span>
+                <span class="toggle-sub">0.65× flush multiplier + dark-safe flush-into-infill</span>
+              </span>
+              <input type="checkbox" id="lowWaste" name="lowWaste" checked />
+            </label>
+          </div>
+        </fieldset>
 
-      <div id="advisorBox" class="advisor-box">
-        <div id="advisorText"></div>
-        <div id="advisorStats" class="advisor-stats"></div>
+        <details>
+          <summary>Why these A1 settings work</summary>
+          <ol class="guide-list">
+            <li><strong>Recommended (0.4 mm):</strong> 0.16 mm layers, 3 Arachne walls, 90 mm/s outer walls, Top Ironing ON (30 mm/s, 15% flow). Ideal for 18+ mm names.</li>
+            <li><strong>Best Precision (0.2 mm):</strong> 0.08 mm layers, 4 walls, 55 mm/s outer walls, fine 0.10 mm Ironing. Ideal for small 14–17 mm lettering and ultra-round bores.</li>
+            <li><strong>Batching saves filament:</strong> Face mode uses only 1–2 swaps per entire plate whether you print 1 charm or 10.</li>
+          </ol>
+        </details>
+      </div>
+
+      <!-- TAB 3: PENCIL FIT -->
+      <div id="paneFit" class="tab-pane" role="tabpanel" aria-labelledby="tabBtnFit" hidden>
+        <fieldset>
+          <legend>Pencil Profile</legend>
+          <div class="seg">
+            <label><input type="radio" name="shape" value="hex" checked />Six-sided (Hex)</label>
+            <label><input type="radio" name="shape" value="round" />Round</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Bore Measurements</legend>
+          <div class="two">
+            <div>
+              <label class="hint" for="size" id="sizeL">Flat-to-flat (mm)</label>
+              <input type="number" id="size" name="size" min="5" max="16" step="0.1" value="7" inputmode="decimal" />
+            </div>
+            <div>
+              <label class="hint" for="gap">Extra clearance (mm)</label>
+              <input type="number" id="gap" name="gap" min="0" max="1.5" step="0.1" value="0.4" inputmode="decimal" />
+            </div>
+          </div>
+          <p class="hint">Standard HB pencils measure ~7.0 mm flat-to-flat. Start with 0.4 mm clearance, or print the 4-hole Fit Test block once to dial in your exact pencil brand.</p>
+        </fieldset>
+
+        <button type="button" id="previewFitBtn" class="btn-sec">Preview 4-Hole Fit Test in 3D</button>
       </div>
     </div>
 
-    <!-- 4. Placement & Style -->
-    <fieldset>
-      <legend>Where It Sits</legend>
-      <div class="seg">
-        <label><input type="radio" name="place" value="end" checked />Pencil end (cap)</label>
-        <label><input type="radio" name="place" value="along" />Slide-through</label>
-      </div>
-      <div class="seg" id="sideBox" role="radiogroup" aria-label="Letter at closed end">
-        <label><input type="radio" name="side" value="first" checked />First letter at end</label>
-        <label><input type="radio" name="side" value="last" />Last letter at end</label>
-      </div>
-      <p class="hint" id="phint"></p>
-    </fieldset>
-
-    <fieldset>
-      <legend>Readable From</legend>
-      <div class="seg">
-        <label><input type="radio" name="sides" value="both" checked />Both sides</label>
-        <label><input type="radio" name="sides" value="one" />One side (flat back)</label>
-      </div>
-    </fieldset>
-
-    <fieldset id="styleBox">
-      <legend>Style</legend>
-      <div class="seg">
-        <label><input type="radio" name="style" value="letters" checked />Letters only</label>
-        <label><input type="radio" name="style" value="tag" />Letters on a tag</label>
-      </div>
-    </fieldset>
-
-    <!-- 5. Colours -->
-    <fieldset>
-      <legend>Colours (PLA Matte recommended for soft tone)</legend>
-      <div class="seg">
-        <label><input type="radio" name="colors" value="one" />Single</label>
-        <label><input type="radio" name="colors" value="face" checked /><span id="c2t">Coloured letters</span></label>
-        <label id="altBox"><input type="radio" name="colors" value="alternate" />Alternate</label>
-      </div>
+    <!-- Always-Visible Sticky Export Dock -->
+    <div class="export-dock">
+      <button type="submit" class="btn-main" id="save" disabled>Download Bambu .3mf</button>
       <div class="two">
-        <label class="col"><input type="color" id="colA" value="#242120" /><span>Main</span></label>
-        <label class="col" id="colBl"><input type="color" id="colB" value="#f5f5f7" /><span>Letters</span></label>
+        <button type="button" class="btn-sec" id="fit" disabled>Fit Test .3mf</button>
+        <button type="button" class="btn-sec" id="stl" disabled>Merged .stl</button>
       </div>
-      <p class="hint" id="chint"></p>
-    </fieldset>
-
-    <!-- 6. Size -->
-    <fieldset>
-      <legend>Dimensions</legend>
-      <label class="row" for="height">Letter height <output id="heightO"></output><input type="range" id="height" min="14" max="36" step="1" value="20" /></label>
-      <label class="row" for="spacing">Letter spacing <output id="spacingO"></output><input type="range" id="spacing" min="-1" max="4" step="0.5" value="0" /></label>
-      <label class="row" for="bounce">Bounce letters <output id="bounceO"></output><input type="range" id="bounce" min="0" max="4" step="0.5" value="0" /></label>
-    </fieldset>
-
-    <!-- 7. Pencil Fit -->
-    <fieldset>
-      <legend>Pencil Bore</legend>
-      <div class="seg">
-        <label><input type="radio" name="shape" value="hex" checked />Six-sided</label>
-        <label><input type="radio" name="shape" value="round" />Round</label>
-      </div>
-      <div class="two">
-        <div>
-          <label class="hint" for="size" id="sizeL">Flat-to-flat (mm)</label>
-          <input type="number" id="size" min="5" max="16" step="0.1" value="7" inputmode="decimal" />
-        </div>
-        <div>
-          <label class="hint" for="gap">Extra clearance (mm)</label>
-          <input type="number" id="gap" min="0" max="1.5" step="0.1" value="0.4" inputmode="decimal" />
-        </div>
-      </div>
-      <p class="hint">Standard pencils are ~7.0 mm (use 0.4 mm gap). Print the Fit Test once to dial in your exact pencil brand.</p>
-    </fieldset>
-
-    <!-- 8. Export Actions -->
-    <div style="display:grid;gap:8px">
-      <button type="submit" class="btn-main" id="save" disabled>Download Bambu Studio .3mf</button>
-      <div class="two">
-        <button type="button" class="btn-sec" id="fit" disabled>Download Fit Test</button>
-        <button type="button" class="btn-sec" id="stl" disabled>Download Merged STL</button>
-      </div>
-      <p id="said" class="hint" role="status"></p>
+      <p id="said" role="status" aria-live="polite"></p>
     </div>
-
-    <details>
-      <summary>Recommended vs. Best Settings Guide</summary>
-      <ol>
-        <li><strong>Recommended (0.4 mm nozzle):</strong> 0.16 mm layers, Arachne walls, 90 mm/s outer walls, Top Ironing ON (30 mm/s, 15% flow). Best for 18+ mm letters &amp; fast batches.</li>
-        <li><strong>Best Precision (0.2 mm nozzle):</strong> 0.08 mm layers, 4 walls, 55 mm/s outer walls, fine 0.10 mm Ironing. Best for small 14–17 mm names &amp; silky round pencil bores.</li>
-        <li><strong>Soft-Tone Finish:</strong> Use <strong>Bambu PLA Matte</strong> on a <strong>Smooth PEI Plate</strong> so both front and back faces feel velvety with zero rough scraping.</li>
-        <li><strong>Zero-Waste Tip:</strong> Put multiple names on one plate — 5 names use the exact same 1–2 AMS lite swaps as 1 name!</li>
-      </ol>
-    </details>
   </form>
 
   <script type="module">
@@ -186,7 +279,7 @@ Maya</textarea>
 
     const $ = id => document.getElementById(id);
     const form = $('form');
-    const KEY = 'pencil-names-a1-v2';
+    const KEY = 'pencil-names-a1-v3';
 
     const FONTS = {
       'fredoka': 'Fredoka', 'baloo-2': 'Baloo', 'lilita-one': 'Lilita',
@@ -196,15 +289,64 @@ Maya</textarea>
       `<label style="font-family:'${k}',sans-serif"><input type="radio" name="font" value="${k}"${i ? '' : ' checked'}>${n}</label>`
     ).join('');
 
-    // Theme toggle
-    const themeBtn = $('themeBtn');
-    function applyTheme(mode) {
-      document.documentElement.classList.toggle('dark', mode === 'dark');
-      themeBtn.textContent = mode === 'dark' ? 'Light UI' : 'Dark UI';
-      try { localStorage.setItem('pnm-theme', mode); } catch {}
+    // Curated Bambu PLA Matte colour pairs [body, letters, label]
+    const MATTE_PAIRS = [
+      ['#242120', '#F5F3EE', 'Charcoal & Ivory'],
+      ['#F5F3EE', '#242120', 'Ivory & Charcoal'],
+      ['#E69CA8', '#FAF8F5', 'Sakura Pink & Ivory'],
+      ['#7EAED9', '#FAF8F5', 'Ice Blue & Ivory'],
+      ['#9B8DC2', '#FAF8F5', 'Lilac & Ivory'],
+      ['#558B6E', '#F5F3EE', 'Sage & Ivory'],
+      ['#C96442', '#FAF8F5', 'Terracotta & Ivory'],
+      ['#E6C65C', '#242120', 'Lemon & Charcoal']
+    ];
+    $('swatchBar').innerHTML = MATTE_PAIRS.map(([a, b, label], idx) =>
+      `<button type="button" class="swatch-btn" data-pair="${idx}" title="${label}" aria-label="Apply ${label}" style="background:linear-gradient(135deg, ${a} 52%, ${b} 52%)"></button>`
+    ).join('');
+    $('swatchBar').addEventListener('click', e => {
+      const btn = e.target.closest('.swatch-btn');
+      if (!btn) return;
+      const [a, b] = MATTE_PAIRS[+btn.dataset.pair];
+      $('colA').value = a;
+      $('colB').value = b;
+      build().catch(fail);
+    });
+
+    // Inspector Tabs
+    const tabBtns = [...document.querySelectorAll('.tab-btn')];
+    const panes = [...document.querySelectorAll('.tab-pane')];
+    function selectTab(paneId) {
+      tabBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.pane === paneId ? 'true' : 'false'));
+      panes.forEach(p => { p.hidden = p.id !== paneId; });
     }
-    applyTheme(localStorage.getItem('pnm-theme') || 'dark');
-    themeBtn.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    tabBtns.forEach((b, idx) => {
+      b.addEventListener('click', () => selectTab(b.dataset.pane));
+      b.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabBtns[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabBtns.length) % tabBtns.length];
+        next.focus();
+        selectTab(next.dataset.pane);
+      });
+    });
+
+    // Theme Switcher + synced browser theme-color
+    const themeBtn = $('themeBtn');
+    const themeMeta = $('themeMeta');
+    const themeLabel = $('themeLabel');
+    const themeIcon = $('themeIcon');
+    const SUN_PATH = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>';
+    const MOON_PATH = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+
+    function applyTheme(mode) {
+      const dark = mode === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      themeLabel.textContent = dark ? 'Light' : 'Dark';
+      themeIcon.innerHTML = dark ? SUN_PATH : MOON_PATH;
+      themeMeta.setAttribute('content', dark ? '#181a20' : '#faf9f6');
+      try { localStorage.setItem('pnm-theme', mode); } catch {}
+      if (models.length) show(last.o, last.colors);
+    }
 
     // Persist settings
     const IDS = ['names', 'colA', 'colB', 'height', 'spacing', 'bounce', 'size', 'gap'];
@@ -225,7 +367,7 @@ Maya</textarea>
     }
     try { restore(JSON.parse(localStorage.getItem(KEY))); } catch {}
 
-    // Native standalone browser downloader (works on GitHub Pages & localhost!)
+    // Native standalone browser downloader
     function downloadBlob(filename, bytes) {
       const mime = filename.endsWith('.stl') ? 'model/stl' : 'model/3mf';
       const blob = new Blob([bytes], { type: mime });
@@ -237,28 +379,41 @@ Maya</textarea>
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      $('said').textContent = `Downloaded ${filename} (${(bytes.byteLength / 1024).toFixed(0)} KB).`;
+      $('said').textContent = `Saved ${filename} (${Math.round(bytes.byteLength / 1024)} KB)`;
     }
 
-    // 3D Stage
+    // Three.js Studio Stage
     const view = $('view');
     const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     gl.setPixelRatio(Math.min(devicePixelRatio, 2));
+    gl.toneMapping = THREE.ACESFilmicToneMapping;
+    gl.toneMappingExposure = 1.05;
     view.prepend(gl.domElement);
+
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(28, 1, 1, 4000);
     const orbit = new OrbitControls(cam, gl.domElement);
     cam.up.set(0, 0, 1);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xc98f1c, 2.1));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-    sun.position.set(-80, 60, 160);
-    scene.add(sun);
+
+    // Calibrated 3-point studio lighting so light & dark PLA Matte both look physical
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x8b867d, 1.55);
+    scene.add(hemi);
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.85);
+    keyLight.position.set(-75, 65, 170);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xdce8ff, 0.65);
+    rimLight.position.set(95, -50, 90);
+    scene.add(rimLight);
+
     const world = new THREE.Group();
     scene.add(world);
     const draw = () => gl.render(scene, cam);
     orbit.addEventListener('change', draw);
 
     let pens = true, over = false, models = [], frame = '', test = null;
+
+    applyTheme(localStorage.getItem('pnm-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    themeBtn.onclick = () => applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
 
     function pencil(n, o) {
       const g = new THREE.Group(), r = o.size / 2, six = o.shape === 'hex', R = six ? r / Math.cos(Math.PI / 6) : r, seg = six ? 6 : 40;
@@ -270,9 +425,9 @@ Maya</textarea>
         g.add(m);
       };
       const end = n.pencil.end, L = end === null ? n.size[0] + 62 : n.size[0] + 75, t = six ? Math.PI / 6 : 0;
-      add(new THREE.CylinderGeometry(R, R, L - 5, seg), '#1f6f8b', 5 + (L - 5) / 2, t);
-      add(new THREE.CylinderGeometry(R, R, 5, seg), '#f6efe2', 2.5, t);
-      add(new THREE.CylinderGeometry(R * 0.28, R, 15, seg), '#eccb98', L + 7.5, t);
+      add(new THREE.CylinderGeometry(R, R, L - 5, seg), '#265c73', 5 + (L - 5) / 2, t);
+      add(new THREE.CylinderGeometry(R, R, 5, seg), '#d9cfc0', 2.5, t);
+      add(new THREE.CylinderGeometry(R * 0.28, R, 15, seg), '#e5c28d', L + 7.5, t);
       add(new THREE.CylinderGeometry(0.2, R * 0.28, 5, 20), '#242120', L + 17.5);
       g.position.set(end === null ? -L / 2 : end, n.pencil.y, n.pencil.z);
       if (end !== null && n.pencil.dir < 0) g.rotation.z = Math.PI;
@@ -285,6 +440,8 @@ Maya</textarea>
       let y = 0, wide = 0;
       const list = test ? [test] : models;
       const at = pens ? null : layout(list, o.colors !== 'one').at;
+      const isDark = document.documentElement.classList.contains('dark');
+
       for (const n of list) {
         const g = new THREE.Group();
         for (const p of n.preview ?? n.parts) {
@@ -292,8 +449,9 @@ Maya</textarea>
           geo.setAttribute('position', new THREE.BufferAttribute(p.vertices, 3));
           geo.setIndex(new THREE.BufferAttribute(p.triangles, 1));
           g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-            color: test ? ['#f5f5f7', '#1d1d1f'][p.color] : colors[p.color],
-            roughness: 0.72,
+            color: test ? ['#f5f3ee', '#242120'][p.color] : colors[p.color],
+            roughness: 0.78,
+            metalness: 0.02,
             flatShading: true
           })));
         }
@@ -316,12 +474,12 @@ Maya</textarea>
         world.add(g);
       }
       if (!pens) {
-        const grid = new THREE.GridHelper(256, 8, 0x8a6510, 0xc99a22);
+        const grid = new THREE.GridHelper(256, 8, isDark ? 0x4b5563 : 0x9c968b, isDark ? 0x2d323c : 0xc7c1b6);
         grid.rotation.x = Math.PI / 2;
         grid.position.z = -0.1;
         world.add(grid);
       }
-      const h = pens ? -y - 8 : 256, w = pens ? wide : 256, a = view.clientWidth / view.clientHeight;
+      const h = pens ? -y - 8 : 256, w = pens ? wide : 256, a = view.clientWidth / Math.max(1, view.clientHeight);
       const key = [!!test, pens, Math.round(w / 12), Math.round(h / 12), a.toFixed(1)].join();
       if (key !== frame) {
         frame = key;
@@ -336,7 +494,7 @@ Maya</textarea>
     }
 
     new ResizeObserver(() => {
-      const w = view.clientWidth, h = view.clientHeight;
+      const w = view.clientWidth, h = Math.max(1, view.clientHeight);
       gl.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix();
       if (models.length) show(last.o, last.colors); else draw();
     }).observe(view);
@@ -365,9 +523,10 @@ Maya</textarea>
       const me = ++turn, s = read(), o = { ...options(s), draft: !fine && s.sides === 'both' }, colors = [s.colA, s.colB];
       try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
 
-      $('heightO').value = o.height + ' mm';
-      $('spacingO').value = (o.spacing > 0 ? '+' : '') + o.spacing + ' mm';
-      $('bounceO').value = o.bounce ? o.bounce + ' mm' : 'Off';
+      $('heightO').value = `${o.height} mm`;
+      $('spacingO').value = `${o.spacing > 0 ? '+' : ''}${o.spacing} mm`;
+      $('bounceO').value = o.bounce ? `${o.bounce} mm` : 'Off';
+
       const both = o.sides === 'both';
       $('styleBox').style.display = both ? 'none' : '';
       $('altBox').style.display = both ? 'none' : '';
@@ -376,12 +535,12 @@ Maya</textarea>
       $('colBl').style.display = o.colors === 'one' ? 'none' : '';
       $('colBl').lastElementChild.textContent = both ? 'Letters' : o.colors === 'face' ? 'Front' : 'Second';
       $('chint').textContent = {
-        one: 'Zero filament swaps — fastest & zero purge waste.',
-        face: both ? 'Only 2 filament swaps per entire plate (however many names you batch!).' : 'Only 1 filament swap per entire plate — minimal waste.',
-        alternate: 'Swaps filament on every layer — much higher purge waste. Batch multiple names to save filament.'
+        one: 'Zero filament swaps and zero purge waste.',
+        face: both ? '2 filament swaps per entire plate, regardless of how many names you batch.' : '1 filament swap per entire plate for minimal waste.',
+        alternate: 'Swaps filament every layer. Batch multiple names to spread purge waste.'
       }[o.colors];
       $('sideBox').style.display = o.place === 'end' ? '' : 'none';
-      $('phint').textContent = o.place === 'end' ? 'Closed cap — pencil stops neatly inside the name.' : 'Open pass-through — slides anywhere along the pencil.';
+      $('phint').textContent = o.place === 'end' ? 'Closed cap stops the pencil neatly inside the name.' : 'Open bore slides anywhere along the pencil shaft.';
       $('sizeL').textContent = o.shape === 'hex' ? 'Flat-to-flat (mm)' : 'Diameter (mm)';
 
       const names = s.names.split('\n').map(n => n.trim().slice(0, 30)).filter(Boolean).slice(0, 40);
@@ -408,24 +567,25 @@ Maya</textarea>
 
       models = made; last = { o, colors };
       const full = made.length && layout(made, o.colors !== 'one').over;
-      if (full) warn.add('Too many names for one 256 × 256 mm A1 plate — remove some or reduce letter height.');
+      if (full) warn.add('Too many names for one 256 × 256 mm A1 plate. Remove a name or lower letter height.');
 
       const warnEl = $('warn');
       warnEl.innerHTML = [...warn].slice(0, 4).map(w => `<div>${w}</div>`).join('')
-        + (anySplitRisk ? `<button type="button" id="fixTagBtn" class="btn-sec" style="margin-top:8px;width:100%">Switch to "Letters on a tag" to fix</button>` : '');
+        + (anySplitRisk ? `<button type="button" id="fixTagBtn" class="btn-sec">Switch to “Letters on a tag” to fix</button>` : '');
       const fixBtn = $('fixTagBtn');
       if (fixBtn) fixBtn.onclick = () => { form.elements.style.value = 'tag'; build(); };
 
-      // Advisor & Waste telemetry
+      // Advisor & Telemetry
       const stats = analyzePrint(made, o, colors);
       const pr = PRINT_PRESETS[o.preset];
       $('advisorText').textContent = stats.nozzleAdvice;
-      $('advisorStats').innerHTML = [
-        `Nozzle: ${pr.nozzle} mm`,
-        `Layer: ${pr.layerHeight} mm`,
-        `Swaps: ${stats.swaps}`,
-        `Est: ~${stats.modelGrams} g + ${stats.wasteGrams} g purge`
-      ].map(t => `<span>${t}</span>`).join(' • ');
+      $('advisorStats').innerHTML = `
+        <div class="metric-cell"><span class="metric-k">Layer</span><span class="metric-v">${pr.layerHeight} mm</span></div>
+        <div class="metric-cell"><span class="metric-k">Swaps</span><span class="metric-v">${stats.swaps}</span></div>
+        <div class="metric-cell"><span class="metric-k">Est. filament</span><span class="metric-v">${stats.modelGrams}g + ${stats.wasteGrams}g</span></div>
+      `;
+      const apply02Btn = $('apply02Btn');
+      apply02Btn.hidden = !(stats.suggest02 && o.preset !== 'best');
 
       $('save').disabled = $('stl').disabled = !made.length || full;
       $('fit').disabled = false;
@@ -433,14 +593,21 @@ Maya</textarea>
       if (test) await makeFit();
 
       $('info').textContent = test
-        ? `Fit test (${test.gaps.join(' / ')} mm clearance holes)`
+        ? `Fit test: ${test.gaps.join(' / ')} mm`
         : !made.length ? 'Type a name to begin'
         : made.length === 1 ? `${made[0].size.map(v => v.toFixed(1)).join(' × ')} mm`
-        : `${made.length} names • longest ${Math.max(...made.map(n => n.size[0])).toFixed(0)} mm`;
-      $('hudStats').textContent = `${pr.nozzle} mm • ${pr.layerHeight} mm • ${stats.swaps} swaps`;
+        : `${made.length} names (${Math.max(...made.map(n => n.size[0])).toFixed(0)} mm max)`;
+
+      $('hudChips').innerHTML = [
+        `${pr.nozzle} mm nozzle`,
+        `${pr.layerHeight} mm layer`,
+        `${stats.swaps} swaps`
+      ].map(t => `<span class="hud-pill">${t}</span>`).join('');
 
       show(o, colors);
     }
+
+    $('apply02Btn').onclick = () => { form.elements.preset.value = 'best'; build().catch(fail); };
 
     let wait;
     const soon = () => { clearTimeout(wait); wait = setTimeout(() => build().catch(fail), 160); };
@@ -449,20 +616,22 @@ Maya</textarea>
 
     $('pens').onclick = () => {
       pens = !pens;
-      $('pens').textContent = pens ? 'Hide pencils' : 'Show pencils';
-      $('pens').setAttribute('aria-pressed', pens);
+      $('pens').setAttribute('aria-pressed', String(pens));
       $('over').disabled = !pens;
       show(last.o, last.colors);
     };
 
     async function makeFit() { test = makeTest(await kernel(), await font('fredoka'), options(read())); }
-    $('over').onclick = () => { over = !over; $('over').setAttribute('aria-pressed', over); show(last.o, last.colors); };
-    $('see').onclick = async () => {
+    $('over').onclick = () => { over = !over; $('over').setAttribute('aria-pressed', String(over)); show(last.o, last.colors); };
+
+    async function toggleFitPreview() {
       if (test) test = null; else await makeFit();
-      $('see').textContent = test ? 'Show names' : 'Fit test';
-      $('see').setAttribute('aria-pressed', !!test);
+      $('see').setAttribute('aria-pressed', String(!!test));
+      $('previewFitBtn').textContent = test ? 'Return to Name Preview' : 'Preview 4-Hole Fit Test in 3D';
       build().catch(fail);
-    };
+    }
+    $('see').onclick = toggleFitPreview;
+    $('previewFitBtn').onclick = toggleFitPreview;
 
     const slug = () => (models.map(n => n.text).join('-').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 40) || 'name') + '-pencil';
     async function fineBuild() { $('said').textContent = 'Generating fine geometry…'; await new Promise(r => setTimeout(r, 30)); await build(true); }
@@ -486,7 +655,7 @@ Maya</textarea>
 
     $('fit').onclick = async () => {
       const o = options(read()), t = makeTest(await kernel(), await font('fredoka'), o);
-      const bytes = make3mf([t], settings, ['#f5f5f7', '#1d1d1f'], { ...o, colors: 'face' });
+      const bytes = make3mf([t], settings, ['#f5f3ee', '#242120'], { ...o, colors: 'face' });
       downloadBlob(`fit-test-${o.size}mm-${o.shape}.3mf`, bytes);
     };
 
